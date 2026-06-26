@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>سيناريو عريف حفل تخرّج حضانة اللؤلؤية</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap');
+
+  :root{
+    --pearl:#F7F3EC;        /* لؤلؤي */
+    --pearl-2:#EFE7DA;
+    --sea:#1F8A8C;          /* تركوازي بحري */
+    --sea-deep:#136264;
+    --gold:#C9A24B;         /* ذهبي */
+    --gold-soft:#E7CD8C;
+    --navy:#152A45;         /* كحلي */
+    --ink:#21303f;
+    --line:rgba(21,42,69,.12);
+    --card:#ffffff;
+    --shadow:0 18px 50px -28px rgba(19,42,69,.55);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Tajawal',system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 70% at 50% -10%, #ffffff 0%, var(--pearl) 42%, var(--pearl-2) 100%);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+
+  /* ambient pearls */
+  .ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .pearl{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 32% 30%, #fff, var(--gold-soft) 60%, transparent 72%);
+    opacity:.35;animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(20vh) scale(.7);opacity:0}
+    20%{opacity:.4}
+    100%{transform:translateY(-110vh) scale(1.1);opacity:0}
+  }
+
+  .wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:32px 20px 80px}
+
+  /* ===== header ===== */
+  header.hero{
+    text-align:center;
+    background:linear-gradient(160deg, var(--navy), var(--sea-deep) 120%);
+    color:#fff;border-radius:28px;
+    padding:46px 28px 40px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  header.hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(60% 40% at 80% 0%, rgba(201,162,75,.35), transparent 60%),
+      radial-gradient(50% 40% at 10% 100%, rgba(31,138,140,.45), transparent 60%);
+  }
+  .crest{
+    position:relative;width:74px;height:74px;margin:0 auto 16px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff, var(--gold-soft) 55%, var(--gold) 100%);
+    display:grid;place-items:center;font-size:34px;
+    box-shadow:0 0 0 8px rgba(255,255,255,.08),0 12px 30px -12px rgba(0,0,0,.5);
+  }
+  header.hero .eyebrow{
+    position:relative;font-size:.82rem;letter-spacing:3px;
+    color:var(--gold-soft);margin:0 0 6px;font-weight:500;
+  }
+  header.hero h1{
+    position:relative;font-family:'Amiri',serif;font-weight:700;
+    font-size:clamp(1.7rem,5vw,2.6rem);margin:0 0 6px;line-height:1.4;
+  }
+  header.hero p.sub{position:relative;margin:8px 0 0;opacity:.92;font-size:1.02rem}
+
+  /* ===== toolbar ===== */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+    margin:22px 0 6px;
+  }
+  .btn{
+    font-family:'Tajawal',sans-serif;font-size:.92rem;font-weight:700;
+    border:1px solid var(--line);background:var(--card);color:var(--navy);
+    padding:11px 18px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;transition:.18s;
+    box-shadow:0 6px 18px -12px rgba(19,42,69,.5);
+  }
+  .btn:hover{transform:translateY(-2px);border-color:var(--sea)}
+  .btn.primary{background:var(--sea);color:#fff;border-color:var(--sea)}
+  .btn.primary:hover{background:var(--sea-deep)}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  /* ===== program timeline ===== */
+  .program{position:relative;margin-top:30px}
+  .program::before{
+    content:"";position:absolute;top:14px;bottom:14px;right:31px;width:2px;
+    background:linear-gradient(var(--gold),var(--sea) 50%,var(--gold));
+    opacity:.5;
+  }
+  @media(max-width:560px){.program::before{right:23px}}
+
+  .item{position:relative;padding-right:78px;margin-bottom:16px}
+  @media(max-width:560px){.item{padding-right:60px}}
+
+  .marker{
+    position:absolute;right:12px;top:14px;width:42px;height:42px;border-radius:50%;
+    background:var(--card);border:2px solid var(--gold);color:var(--navy);
+    display:grid;place-items:center;font-weight:800;font-size:1.05rem;z-index:2;
+    box-shadow:0 8px 20px -12px rgba(19,42,69,.6);
+  }
+  @media(max-width:560px){.marker{width:34px;height:34px;right:6px;font-size:.9rem}}
+  .item.special .marker{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .item.finale .marker{background:var(--navy);color:var(--gold-soft);border-color:var(--navy)}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 14px 40px -30px rgba(19,42,69,.7);overflow:hidden;
+    transition:box-shadow .2s,transform .2s;
+  }
+  .card:hover{box-shadow:0 22px 50px -28px rgba(19,42,69,.6)}
+
+  .card-head{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+    background:none;border:0;cursor:pointer;padding:16px 18px;font-family:inherit;
+  }
+  .card-head:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;border-radius:14px}
+  .tag{
+    font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:999px;
+    background:var(--pearl);color:var(--sea-deep);border:1px solid var(--line);white-space:nowrap;
+  }
+  .item.special .tag{background:#fbf3df;color:#9a7720;border-color:#eadcb4}
+  .card-head h3{
+    margin:0;font-size:1.12rem;font-weight:800;color:var(--navy);flex:1;
+  }
+  .chev{transition:.25s;color:var(--sea);flex-shrink:0}
+  .card.open .chev{transform:rotate(180deg)}
+
+  .card-body{
+    max-height:0;overflow:hidden;transition:max-height .4s ease;
+    border-top:1px solid transparent;
+  }
+  .card.open .card-body{border-top-color:var(--line)}
+  .body-inner{padding:18px 20px 20px}
+
+  .script{font-family:'Amiri',serif;font-size:1.22rem;line-height:2.05;color:#2a2118}
+  .script p{margin:0 0 12px}
+  .script .stage{
+    font-family:'Tajawal',sans-serif;font-size:.95rem;color:var(--sea-deep);
+    background:linear-gradient(90deg, rgba(31,138,140,.1), transparent);
+    border-right:3px solid var(--sea);padding:8px 12px;border-radius:6px;margin:10px 0;
+  }
+  .script b{color:var(--navy)}
+  .script .blank{color:var(--gold);font-weight:700;letter-spacing:2px}
+
+  .copy-one{
+    margin-top:14px;font-size:.82rem;font-weight:700;color:var(--sea-deep);
+    background:var(--pearl);border:1px solid var(--line);border-radius:999px;
+    padding:8px 14px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;transition:.15s;
+  }
+  .copy-one:hover{background:#fff;border-color:var(--sea)}
+  .copy-one:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+  footer{text-align:center;margin-top:42px;color:#7a6f60;font-size:.9rem}
+  footer .sprig{color:var(--gold);font-size:1.3rem}
+
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;
+    font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;
+    box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+  }
+
+  @media print{
+    body{background:#fff}
+    .ambient,.toolbar,.chev,.copy-one,.toast,.crest{display:none!important}
+    .card-body{max-height:none!important}
+    .card,.item,header.hero{box-shadow:none}
+    header.hero{color:var(--navy);background:none;border:2px solid var(--gold)}
+    header.hero::before{display:none}
+    header.hero .eyebrow,header.hero h1{color:var(--navy)}
+    .program::before{display:none}
+    .item{break-inside:avoid;padding-right:0}
+    .marker{position:static;display:inline-grid;margin-bottom:8px}
+  }
+</style>
+</head>
+<body>
+<div class="ambient" id="ambient"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="crest">🌿</div>
+    <p class="eyebrow">حضانة اللؤلؤية · حضانات الشارقة</p>
+    <h1>سيناريو عريف حفل التخرّج</h1>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn primary" id="copyAll">
+      <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      نسخ السيناريو كاملاً
+    </button>
+    <button class="btn" id="toggleAll">
+      <svg viewBox="0 0 24 24"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+      فتح الكل
+    </button>
+    <button class="btn" id="fsBtn">
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      ملء الشاشة
+    </button>
+  </div>
+
+  <div class="program" id="program"></div>
+
+  <footer>
+    <p class="sprig">🌸</p>
+    <p>أوّلُ دفعةٍ تكتبُها اللؤلؤيّة في قلبها... وتبقى أوّلَ فرحةٍ لا تُنسى.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast">تم النسخ ✓</div>
+
+<script>
+/* ===== بيانات السيناريو ===== */
+const items = [
+  { type:"open", tag:"افتتاحية", title:"الافتتاحية والترحيب", body:`
+    <p>بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم، والصَّلاةُ والسَّلامُ على أشْرَفِ المُرسَلين.</p>
+    <p>صباحُ الفرحِ والبدايات... صباحُ اللؤلؤيّة.</p>
+    <p>أهلاً وسهلاً بكم في يومٍ طالما انتظرناه، يومٍ نُزفُّ فيه براعمَنا الصِّغارَ الذين جاؤونا جُدُداً، فما هي إلّا أشهرٌ قليلةٌ حتى صاروا جاهزينَ لخُطوتِهم الأولى نحوَ الرّوضة.</p>
+    <p>باسمِ أُسرةِ حضانةِ اللؤلؤيّة، نرحّبُ بضيوفِنا الكِرام، وبأولياءِ الأمورِ الأعزّاء، وبأحبّةِ قلوبِنا... أطفالِنا الخرّيجين.</p>
+    <p>في هذا الصّباحِ المُبارَك، تحتفلُ اللؤلؤيّةُ بأوّلِ دفعةٍ من أبنائها، وأوّلِ حفلِ تخرّجٍ يُسطَّرُ في ذاكرتِها... فأهلاً بكم شُركاءَ هذه البدايةِ التي لن تتكرّر.</p>` },
+
+  { type:"normal", tag:"وقوف", title:"السلام الوطني", body:`
+    <p>نستهلُّ حفلَنا بأبهى ما نملك، بنشيدٍ ترتفعُ له الهامات، وتخفقُ معه القلوب...</p>
+    <p>نقفُ جميعاً إجلالاً وحبّاً... مع <b>السلامِ الوطنيِّ لدولةِ الإماراتِ العربيّةِ المتّحدة.</b></p>
+    <p class="stage">يُعزف السلام الوطني — يقف الجميع</p>` },
+
+  { type:"normal", tag:"تلاوة", title:"القرآن الكريم", body:`
+    <p>وخيرُ ما نبدأُ به بعد سلامِ الوطن، كلامُ ربِّ العالمين... نُطهّرُ مسامعَنا، وتسكُنُ له أرواحُنا.</p>
+    <p>مع آياتٍ عطرةٍ من الذِّكرِ الحكيم، تتلوها على مسامعِكم الطّفلةُ (<span class="blank"> ............ </span>).</p>
+    <p class="stage">تلاوة القرآن الكريم</p>
+    <p>بارك الله فيكِ، وجعل القرآنَ ربيعَ قلبِكِ.</p>` },
+
+  { type:"normal", tag:"كلمة", title:"كلمة المديرة", body:`
+    <p>ولكلِّ بدايةٍ قائدةٌ تسهرُ عليها، ولكلِّ نجاحٍ يدٌ حانيةٌ ترعاه...</p>
+    <p>نتشرّفُ الآن بدعوةِ مديرةِ حضانةِ اللؤلؤيّة، الأستاذة <b>نورة إبراهيم البلوشي</b>، لتلقيَ كلمتَها بهذه المناسبةِ الغالية. فلتتفضّل مشكورةً.</p>
+    <p class="stage">نصّ كلمة المديرة (مقترح)</p>
+    <p>بسمِ اللهِ، والحمدُ للهِ ربِّ العالمين.</p>
+    <p>أصحابَ السّعادة، أولياءَ أمورِنا الكِرام، أبنائي الأحبّة... يسعدُني أن أُرحّبَ بكم في يومٍ هو الأغلى في مسيرةِ حضانةِ اللؤلؤيّة، يومِ تخرّجِ دفعتِنا الأولى.</p>
+    <p>اليومَ نقفُ فخورين بأطفالٍ جاؤونا قبلَ أشهرٍ قليلةٍ بخُطواتٍ مترددة، وها هم يُغادروننا بثقةٍ نحوَ الرّوضة، حاملين معهم أوّلَ ذكرى وأوّلَ حُبّ.</p>
+    <p>أشكرُ كلَّ أمٍّ وكلَّ أبٍ ائتمنَنا على فِلذةِ كبدِه، وأشكرُ معلّماتي وفريقي الذين صنعوا هذه الفرحةَ بحبٍّ لا يُقاس.</p>
+    <p>أبنائي الخرّيجين، كونوا دائماً نوراً أينما ذهبتُم، وتذكّروا أنّ للؤلؤيّةِ في قلوبِكم بيتاً لا يُغلَق.</p>
+    <p>مبارَكٌ لكم، وإلى مزيدٍ من النّجاحِ والتّألّق.</p>
+    <p class="stage">تنتهي كلمة المديرة</p>
+    <p>شكراً جزيلاً لكلماتِكِ التي نبعَت من قلبٍ يحبُّ هؤلاء الصِّغار.</p>` },
+
+  { type:"normal", tag:"كلمة", title:"كلمة الخريجين", body:`
+    <p>واليومَ، نُصغي بقلوبِنا قبلَ آذانِنا... فالكلمةُ الآنَ لأصحابِ الفرح، لمن كانوا بالأمسِ براعمَ صغيرة، وأصبحوا اليومَ أصواتاً واثقةً تُعبّرُ عن نفسِها بكلِّ فخر.</p>
+    <p>بأصواتٍ صغيرةٍ وقلوبٍ كبيرة، نستمعُ إلى <b>كلمةِ الخرّيجين.</b></p>
+    <p class="stage">كلمة الخريجين</p>
+    <p>ما أجملَكم وأنتم تتحدّثون... جعل الله مستقبلَكم أجملَ من كلماتِكم.</p>` },
+
+  { type:"special", tag:"أنشودة", title:"أوبريت «يا أبونا وأمّنا»", body:`
+    <p>ومن القلبِ إلى القلب، أطفالُنا يحملون لكم باقةَ حبٍّ وعرفان...</p>
+    <p>إلى كلِّ أبٍ وكلِّ أمّ، إلى من تعِبوا لنرتاح، وسهِروا لننام...</p>
+    <p>نُهديكم هذه الفقرةَ المؤثّرة... <b>«يا أبونا وأمّنا».</b></p>
+    <p class="stage">تقديم الأنشودة</p>` },
+
+  { type:"special", tag:"فقرة", title:"فقرة «نفخر بالإمارات»", body:`
+    <p>وكما نفخرُ بآبائِنا وأمّهاتِنا، نفخرُ بوطنٍ احتضنَنا وزرعَ فينا حبَّ العطاء...</p>
+    <p>أطفالُ اللؤلؤيّة يرفعون أصواتَهم اعتزازاً وانتماءً، مع فقرةِ <b>«نفخرُ بالإمارات».</b></p>
+    <p class="stage">تقديم الفقرة</p>` },
+
+  { type:"normal", tag:"عرض", title:"فيديو «يومياتي في الحضانة»", body:`
+    <p>والآن... دعونا نعودُ بالزمنِ قليلاً.</p>
+    <p>لنتذكّرَ معاً تلك الأيّام: الضّحكاتِ في الصّباح، والّلعبَ، والتّعلّمَ، واللّحظاتِ الصّغيرةَ التي صنعَت ذكرياتٍ كبيرة.</p>
+    <p>نُشاهدُ معكم فيلمَنا الوثائقيَّ القصير... <b>«يومياتي في الحضانة».</b></p>
+    <p class="stage">عرض الفيديو — يُخفَّت الصوت</p>` },
+
+  { type:"special", tag:"تخرّج · صف A", title:"دخول الخريجين — صف A (3–4)", body:`
+    <p>وها قد حانَت اللحظةُ التي طالَ انتظارُها... لحظةُ الفخرِ والإنجاز.</p>
+    <p>ورغمَ أنَّ رحلتَهم معنا كانت قصيرة، إلّا أنّهم أضاءوا أيّامَنا ببراءتِهم وتألُّقِهم، وتركوا بصمةً جميلةً لن ننساها.</p>
+    <p>دعونا نرحّبُ بنجومِ صفِّ <b>(A 3–4)</b>، الذين لمعوا في فترةٍ وجيزة، وها هم اليومَ يتوشّحونَ وشاحَ التّخرّجِ بكلِّ فخرٍ واعتزاز.</p>
+    <p>فلنستقبلْ معاً خرّيجينا الصِّغار ❤️</p>
+    <p class="stage">دخول خريجي A — موسيقى التخرج</p>` },
+
+  { type:"normal", tag:"توثيق", title:"صورة جماعية — صف A", body:`
+    <p>والآن، لنوثّقَ هذه الفرحة، ونُجمّدَ هذه اللّحظةَ في إطارٍ لا يُنسى...</p>
+    <p>نرجو من خرّيجينا الأعزّاء التّجمّعَ من أجلِ <b>الصورةِ الجماعيّة</b>، ومنكم أعزّاءَنا الحضور... ابتسامةٌ تليقُ بهذا اليوم.</p>
+    <p class="stage">التقاط الصورة الجماعية</p>` },
+
+  { type:"special", tag:"تخرّج · صف B", title:"دخول الخريجين — صف B (2–3)", body:`
+    <p>وها هي فرحتُنا تتجدّدُ مع أصغرِ نجومِنا وأقربِهم إلى القلب...</p>
+    <p>هؤلاء الصِّغارُ الذين ملؤوا أركانَنا ضحكاً وبراءة، وفي وقتٍ قصيرٍ صاروا جزءاً من حكايتِنا الأولى.</p>
+    <p>رحّبوا معنا بنجومِ صفِّ <b>(B 2–3)</b>، وهم يخطون اليومَ أولى خطواتِهم بثوبِ التّخرّج، صغاراً في العمرِ كباراً في القلوب.</p>
+    <p>فلنستقبلْهم بأحرِّ التّصفيق ❤️</p>
+    <p class="stage">دخول خريجي B — موسيقى التخرج</p>` },
+
+  { type:"normal", tag:"توثيق", title:"صورة جماعية — صف B", body:`
+    <p>ومرّةً أخرى، نلتقطُ معكم لحظةَ فخرٍ جديدة...</p>
+    <p>خرّيجو صفِّ <b>(B)</b>، تجمّعوا لنا من أجلِ <b>الصورةِ الجماعيّة</b>... هذه اللّحظةُ لكم، فاحفظوها في قلوبِكم.</p>
+    <p class="stage">التقاط الصورة الجماعية</p>` },
+
+  { type:"finale", tag:"ختام", title:"الختام", body:`
+    <p>وإلى هنا، نكونُ قد وصلنا إلى ختامِ حفلِنا، لكنّ فرحتَنا بكم لا تنتهي.</p>
+    <p>مبارَكٌ لكم يا خرّيجينا الأوائل، يا أوّلَ ثمرةٍ تُطرِحُها اللؤلؤيّة... ومهما قصُرَت أيّامُكم بيننا، فقد كانت اللؤلؤيّةُ أوّلَ بيتٍ احتضنَ خُطاكم، واليومَ تمضونَ إلى رَوضتِكم بثقةٍ ونور، وتبقى قلوبُنا ترافقُكم أينما حللتُم.</p>
+    <p>ومبارَكٌ لكم يا أولياءَ الأمورِ هذا الإنجازَ الذي يحملُ اسمَكم في أوّلِ صفحاتِنا... فهنيئاً لكم بهؤلاء الأبناء.</p>
+    <p>دُمتُم بخير، وعلى أمَلِ اللّقاءِ بكم في نجاحاتٍ قادمة... <b>في أمانِ الله.</b> 🌸</p>` },
+];
+
+/* ===== بناء البطاقات ===== */
+const program = document.getElementById('program');
+const numbered = ["", ...Array.from({length:11},(_, i)=>String(i+1))]; // الافتتاحية بدون رقم
+let counter = 0;
+items.forEach((it, idx)=>{
+  let label;
+  if(it.type==="open") label="٠";
+  else if(it.type==="finale") label="🌸";
+  else { counter++; label=counter; }
+
+  const item = document.createElement('div');
+  item.className = 'item ' + (it.type==="special"?"special":it.type==="finale"?"finale":"");
+  item.innerHTML = `
+    <div class="marker">${label}</div>
+    <div class="card" id="card-${idx}">
+      <button class="card-head" aria-expanded="false" aria-controls="b-${idx}">
+        <span class="tag">${it.tag}</span>
+        <h3>${it.title}</h3>
+        <span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+      <div class="card-body" id="b-${idx}">
+        <div class="body-inner">
+          <div class="script">${it.body}</div>
+          <button class="copy-one" data-idx="${idx}">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            نسخ نص الفقرة
+          </button>
+        </div>
+      </div>
+    </div>`;
+  program.appendChild(item);
+});
+
+/* ===== فتح / طي ===== */
+const cards = [...document.querySelectorAll('.card')];
+function setOpen(card, open){
+  const body = card.querySelector('.card-body');
+  const head = card.querySelector('.card-head');
+  card.classList.toggle('open', open);
+  head.setAttribute('aria-expanded', open);
+  body.style.maxHeight = open ? body.scrollHeight + 'px' : 0;
+}
+cards.forEach(card=>{
+  card.querySelector('.card-head').addEventListener('click', ()=>{
+    setOpen(card, !card.classList.contains('open'));
+  });
+});
+
+/* ===== أدوات ===== */
+const plain = el => el.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').replace(/\( /g,'(').replace(/ \)/g,')').trim();
+function buildFullText(){
+  let out = "سيناريو عريف حفل تخرّج حضانة اللؤلؤية\n\n";
+  let n=0;
+  items.forEach(it=>{
+    let head = it.type==="open"||it.type==="finale" ? it.title : (++n)+") "+it.title;
+    out += "— "+head+" —\n"+plain(it.body)+"\n\n";
+  });
+  return out.trim();
+}
+
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(showToast).catch(()=>fallbackCopy(text));
+  } else fallbackCopy(text);
+}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');showToast();}catch(e){}
+  document.body.removeChild(ta);
+}
+let toastTimer;
+function showToast(msg="تم النسخ ✓"){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1700);
+}
+
+document.getElementById('copyAll').addEventListener('click', ()=>copyText(buildFullText()));
+document.querySelectorAll('.copy-one').forEach(b=>{
+  b.addEventListener('click', e=>{
+    e.stopPropagation();
+    copyText(plain(items[+b.dataset.idx].body));
+  });
+});
+
+/* فتح / طي الكل */
+const toggleAll = document.getElementById('toggleAll');
+toggleAll.addEventListener('click', ()=>{
+  const open = !cards.every(c=>c.classList.contains('open'));
+  cards.forEach(c=>setOpen(c, open));
+  toggleAll.lastChild.textContent = open ? " طيّ الكل" : " فتح الكل";
+});
+
+document.getElementById('fsBtn').addEventListener('click', ()=>{
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+});
+
+/* لآلئ متحركة */
+const amb=document.getElementById('ambient');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let i=0;i<14;i++){
+    const p=document.createElement('div');p.className='pearl';
+    const s=6+Math.random()*22;
+    p.style.width=p.style.height=s+'px';
+    p.style.left=Math.random()*100+'%';
+    p.style.animationDuration=(14+Math.random()*16)+'s';
+    p.style.animationDelay=(-Math.random()*20)+'s';
+    amb.appendChild(p);
+  }
+}
+
+/* افتح الافتتاحية تلقائياً */
+setOpen(cards[0], true);
+</script>
+</body>
+</html>
